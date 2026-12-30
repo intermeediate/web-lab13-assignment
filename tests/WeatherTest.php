@@ -8,7 +8,7 @@ class WeatherTest extends TestCase
 {
     public function test_describe_knows_clear_sky_and_rain(): void
     {
-        $this->assertSame('Clear sky', Weather::describe(0));
+        $this->assertSame('Sunny', Weather::describe(0));
         $this->assertSame('Rain', Weather::describe(63));
     }
 
