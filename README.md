@@ -1,6 +1,6 @@
 # <Your app name>
 
-![CI](https://github.com/<your-username>/<your-repo>/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/intermeediate/lab-web13-assignemnt/actions/workflows/ci.yml/badge.svg)
 
 **Live:** https://<your-app>.up.railway.app   <!-- or https://<your-app>.onrender.com -->
 
