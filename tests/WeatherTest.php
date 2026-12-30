@@ -33,4 +33,28 @@ class WeatherTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         Weather::summarize('Sarajevo', ['error' => true]);
     }
+    public function test_describe_handles_snow(): void
+    {
+        $this->assertSame('Snow', Weather::describe(71));
+    }
+
+    public function test_summarize_handles_zero_wind(): void
+    {
+        $raw = [
+            'current' => [
+                'time' => '2026-12-17T10:00',
+                'temperature_2m' => 5.0,
+                'weather_code' => 0,
+                'wind_speed_10m' => 0
+            ]
+        ];
+
+        $this->assertSame([
+            'city' => 'Sarajevo',
+            'temperature' => 5.0,
+            'wind' => 0.0,
+            'description' => 'Clear sky',
+            'time' => '2026-12-17T10:00',
+        ], Weather::summarize('Sarajevo', $raw));
+    }
 }
